@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="bg-white border rounded-4 shadow-sm p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h4 mb-0">Cafes</h1>
+        <a href="{{url_for('add_cafe')}}" class="btn btn-primary">
+            Add cafe
+        </a>
+    </div>
+
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead class="table-light">
+
+      <tr>
+        <th scope="col">Name</th>
+        <th scope="col">Location</th>
+        <th scope="col">WiFi</th>
+        <th scope="col">Sockets</th>
+        <th scope="col">Toilet</th>
+        <th scope="col">Calls</th>
+        <th scope="col">Seats</th>
+        <th scope="col">Coffee price</th>
+        <th scope="col">Links</th>
+        <th scope="col">Delete</th>
+      </tr>
+
+      </thead>
+
+      <tbody>
+      {% for cafe in cafes %}
+        <tr>
+          <td>{{cafe.name}}</td>
+          <td>{{cafe.location}}</td>
+          <td>{{"✅" if cafe.has_wifi else "❌"}}</td>
+          <td>{{"✅" if cafe.has_sockets else "❌"}}</td>
+          <td>{{"✅" if cafe.has_toilet else "❌"}}</td>
+          <td>{{"✅"if cafe.can_take_calls else "❌"}}</td>
+          <td>{{cafe.seats}}</td>
+          <td>{{cafe.coffee_price}}</td>
+          <td>
+            {%if cafe.map_url %}<a href="{{cafe.map_url}}">Map</a>{% endif %}
+            {%if cafe.img_url %} | <a href="{{cafe.img_url}}">Image</a>{% endif %}
+          </td>
+          <td>
+            <form method="POST" action="{{url_for('delete_cafe', cafe_id=cafe.id)}}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button type="submit" class="btn btn-danger btn-sm opacity-75" onclick="return confirm('Are you sure?')">Delete</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

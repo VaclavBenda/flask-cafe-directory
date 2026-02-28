@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="bg-white border rounded-4 shadow-sm p-4">
+
+    <form method="POST" novalidate>
+        {{ form.hidden_tag() }}
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h1 class="h4 mb-0">Add Cafe</h1>
+            <button type="submit" class="btn btn-primary">Add</button>
+        </div>
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            {{ form.name.label(class="form-label") }}
+            {{ form.name(class="form-control") }}
+                    {% if form.name.errors %}
+            <div class="text-danger small">{{ form.name.errors[0] }}</div>
+                    {% endif %}
+          </div>
+
+          <div class="col-md-6 mb-3">
+            {{ form.location.label(class="form-label") }}
+            {{ form.location(class="form-control") }}
+                  {% if form.location.errors %}
+            <div class="text-danger small">{{ form.location.errors[0] }}</div>
+                    {% endif %}
+          </div>
+
+          <div class="col-md-6 mb-3">
+            {{ form.seats.label(class="form-label") }}
+            {{ form.seats(class="form-control") }}
+                  {% if form.seats.errors %}
+            <div class="text-danger small">{{ form.seats.errors[0] }}</div>
+                  {% endif %}
+          </div>
+          <div class="col-md-6 mb-3">
+            {{ form.coffee_price.label(class="form-label") }}
+            {{ form.coffee_price(class="form-control") }}
+                  {% if form.coffee_price.errors %}
+            <div class="text-danger small">{{ form.coffee_price.errors[0] }}</div>
+                  {% endif %}
+          </div>
+
+          <h6 class="text-muted mt-4 mb-3">Links</h6>
+            <div class="mb-3">
+            {{ form.map_url.label(class="form-label") }}
+            {{ form.map_url(class="form-control") }}
+                    {% if form.map_url.errors %}
+            <div class="text-danger small">{{ form.map_url.errors[0] }}</div>
+                    {% endif %}
+            </div>
+            <div class="mb-3">
+            {{ form.img_url.label(class="form-label") }}
+            {{ form.img_url(class="form-control") }}
+                    {% if form.img_url.errors %}
+            <div class="text-danger small">{{ form.img_url.errors[0] }}</div>
+                    {% endif %}
+            </div>
+          <h6 class="text-muted mt-4 mb-3">Features</h6>
+            <div class="col-md-3 mb-3">
+                {{ form.has_wifi.label (class="form-label") }}
+                {{ form.has_wifi (class="form-select") }}
+                    {% if form.has_wifi.errors %}
+            <div class="text-danger small">{{ form.has_wifi.errors[0] }}</div>
+                    {% endif %}
+            </div>
+            <div class="col-md-3 mb-3">
+                {{ form.has_sockets.label(class="form-label") }}
+                {{ form.has_sockets(class="form-select") }}
+                    {% if form.has_sockets.errors %}
+            <div class="text-danger small">{{ form.has_sockets.errors[0] }}</div>
+                    {% endif %}
+            </div>
+            <div class="col-md-3 mb-3">
+                {{ form.has_toilet.label(class="form-label") }}
+                {{ form.has_toilet (class="form-select")}}
+                    {% if form.has_toilet.errors %}
+            <div class="text-danger small">{{ form.has_toilet.errors[0] }}</div>
+                    {% endif %}
+            </div>
+            <div class="col-md-3 mb-3">
+                {{ form.can_take_calls.label (class="form-label") }}
+                {{ form.can_take_calls (class="form-select") }}
+                    {% if form.can_take_calls.errors %}
+            <div class="text-danger small">{{ form.can_take_calls.errors[0] }}</div>
+                    {% endif %}
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock %}
